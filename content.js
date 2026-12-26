@@ -1,6 +1,6 @@
 (() => {
   // Guard: the popup may inject this script into tabs that already have it.
-  const VERSION = "1.1.0";
+  const VERSION = "1.1";
   if (window.__doomscrollCloserVersion === VERSION) return;
   window.__doomscrollCloserVersion = VERSION;
 
