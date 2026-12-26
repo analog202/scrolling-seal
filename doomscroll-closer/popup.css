@@ -1,0 +1,145 @@
+@font-face {
+  font-family: "Share Tech Mono";
+  src: url("fonts/share-tech-mono.woff2") format("woff2");
+}
+:root {
+  --ice-50: #f3fbff;
+  --ice-100: #d6f0ff;
+  --ice-200: #b5ddf5;
+  --ice-300: #7fc8f8;
+  --ice-600: #2273a8;
+  --ice-700: #1d4e7a;
+  --muted: #4a7190;
+}
+* { box-sizing: border-box; }
+body {
+  width: 264px;
+  margin: 0;
+  padding: 8px 10px 0;
+  background: var(--ice-50);
+  color: var(--ice-700);
+  font: 15px/1.2 "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ice-600); outline-offset: 2px; }
+
+header { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; }
+.logo { width: 42px; height: 42px; flex: none; }
+.eyes { transform-origin: 30px 20px; animation: blink 5s infinite; }
+@keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(0.1); } }
+@media (prefers-reduced-motion: reduce) { .eyes { animation: none; } }
+h1 { margin: 0; font-size: 18px; font-weight: normal; line-height: 1.1; }
+.title p { margin: 1px 0 0; font-size: 13px; white-space: nowrap; color: var(--muted); }
+
+/* Flat sections separated by a thin line, no boxes. */
+section { padding: 7px 0; border-top: 1px solid var(--ice-200); }
+h2 { margin: 0 0 2px; font-size: 15px; font-weight: normal; }
+
+.primary {
+  flex: none; border: 1px solid var(--ice-300); border-radius: 4px; padding: 2px 9px;
+  background: var(--ice-100); color: var(--ice-700);
+}
+.primary:hover { background: var(--ice-200); }
+.primary[hidden] { display: none; }
+
+.current { display: flex; align-items: center; gap: 7px; }
+.current-text { flex: 1; min-width: 0; display: grid; }
+.current-text strong { font-weight: normal; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.current-text span { font-size: 13px; color: var(--muted); }
+
+.icon {
+  width: 20px; height: 20px; flex: none; border-radius: 4px; overflow: hidden;
+  display: grid; place-items: center; font-size: 13px; line-height: 1;
+}
+.icon img { width: 100%; height: 100%; display: block; }
+
+.time { display: flex; align-items: center; gap: 5px; }
+.time label { flex: 1; white-space: nowrap; }
+/* Chrome hides the up/down arrows until hover; keep them visible. */
+#timeValue::-webkit-inner-spin-button { opacity: 1; }
+input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ice-600); outline-offset: 2px; }
+
+header { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; }
+.logo { width: 42px; height: 42px; flex: none; }
+.eyes { transform-origin: 30px 20px; animation: blink 5s infinite; }
+@keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(0.1); } }
+@media (prefers-reduced-motion: reduce) { .eyes { animation: none; } }
+h1 { margin: 0; font-size: 18px; font-weight: normal; line-height: 1.1; }
+.title p { margin: 1px 0 0; font-size: 13px; white-space: nowrap; color: var(--muted); }
+
+/* Flat sections separated by a thin line, no boxes. */
+section { padding: 7px 0; border-top: 1px solid var(--ice-200); }
+h2 { margin: 0 0 2px; font-size: 15px; font-weight: normal; }
+
+.primary {
+  flex: none; border: 1px solid var(--ice-300); border-radius: 4px; padding: 2px 9px;
+  background: var(--ice-100); color: var(--ice-700);
+}
+.primary:hover { background: var(--ice-200); }
+.primary[hidden] { display: none; }
+
+.current { display: flex; align-items: center; gap: 7px; }
+.current-text { flex: 1; min-width: 0; display: grid; }
+.current-text strong { font-weight: normal; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.current-text span { font-size: 13px; color: var(--muted); }
+
+.icon {
+  width: 20px; height: 20px; flex: none; border-radius: 4px; overflow: hidden;
+  display: grid; place-items: center; font-size: 13px; line-height: 1;
+}
+.icon img { width: 100%; height: 100%; display: block; }
+
+.times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.times button {
+  border: 1px solid var(--ice-200); background: none;
+  border-radius: 4px; padding: 5px 0; white-space: nowrap; font-size: 14px;
+}
+.times button:hover { border-color: var(--ice-600); }
+.times button[aria-pressed="true"] { background: var(--ice-100); border-color: var(--ice-600); }
+.custom-time { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.custom-time label { flex: 1; white-space: nowrap; font-size: 14px; color: var(--muted); }
+input, select { background: #fff; border: 1px solid var(--ice-300); border-radius: 4px; padding: 2px 5px; font-size: 14px; }
+#timeValue { width: 60px; }
+
+.sites { list-style: none; margin: 0; padding: 0; }
+.sites li { display: flex; align-items: center; gap: 7px; height: 26px; }
+.name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sites small { font-size: 13px; color: var(--muted); }
+.sites .empty { color: var(--muted); font-size: 14px; }
+.remove {
+  flex: none; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 4px;
+  background: none; color: var(--muted); font-size: 17px; line-height: 1;
+}
+.remove:hover { background: #fdeceb; color: #b3261e; }
+.add-toggle {
+  width: 100%; display: flex; justify-content: space-between; margin-top: 4px; padding: 3px 7px;
+  background: none; border: 1px solid var(--ice-300); border-radius: 4px;
+}
+.add-toggle:hover { border-color: var(--ice-600); }
+.add-toggle[aria-expanded="true"] { border-radius: 4px 4px 0 0; }
+.add-toggle[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+.panel { border: 1px solid var(--ice-300); border-top: 0; border-radius: 0 0 4px 4px; overflow: hidden; }
+.options { max-height: 143px; overflow-y: auto; }
+.options button {
+  width: 100%; height: 26px; display: flex; align-items: center; gap: 7px; padding: 0 7px;
+  border: 0; background: none; text-align: left;
+}
+.options button:hover, .options button:focus-visible { background: var(--ice-100); outline-offset: -2px; }
+.add { display: flex; flex-wrap: wrap; gap: 3px 5px; padding: 5px 7px 7px; background: var(--ice-50); border-top: 1px solid var(--ice-200); }
+.options:empty + .add { border-top: 0; }
+.add label { width: 100%; font-size: 13px; color: var(--muted); }
+.add input { flex: 1; min-width: 0; }
+.add input::placeholder { color: var(--muted); opacity: 1; }
+
+/* Stays in view while the menu scrolls, so save messages are always seen. */
+footer {
+  position: sticky; bottom: 0; margin: 0 -10px; padding: 4px 10px; text-align: center;
+  background: var(--ice-50); border-top: 1px solid var(--ice-200); font-size: 13px; color: var(--muted);
+}
+footer.ok { color: #18704a; }
+footer.error { color: #b3261e; }
+.text { border: 0; background: none; padding: 0; color: var(--ice-600); text-decoration: underline; }
+.text:hover { color: var(--ice-700); }

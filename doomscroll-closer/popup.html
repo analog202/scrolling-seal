@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>doomscroll closer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <!-- Same seal as the extension icon -->
+      <svg class="logo" viewBox="0 0 128 128" aria-hidden="true">
+        <rect width="128" height="128" rx="28" fill="#d6f0ff" />
+        <rect x="6" y="6" width="116" height="116" rx="24" fill="none" stroke="#7fc8f8" stroke-width="4" />
+        <g transform="translate(5 25) scale(1.97)">
+          <ellipse cx="30" cy="37" rx="22" ry="3" fill="#b5ddf5" />
+          <path d="M4 22 C4 8 16 3 30 3 C45 3 56 9 56 23 C56 35 45 38 30 38 C15 38 4 35 4 22Z"
+                fill="#ffffff" stroke="#b8cfdc" stroke-width="1.5" />
+          <ellipse cx="30" cy="26" rx="7" ry="4.5" fill="#ffffff" stroke="#d3e2ec" />
+          <ellipse cx="13" cy="27" rx="3.4" ry="2" fill="#ffc6d6" opacity="0.8" />
+          <ellipse cx="47" cy="27" rx="3.4" ry="2" fill="#ffc6d6" opacity="0.8" />
+          <g class="eyes">
+            <circle cx="21" cy="20" r="4.6" fill="#1b2a35" />
+            <circle cx="39" cy="20" r="4.6" fill="#1b2a35" />
+            <circle cx="22.6" cy="18.4" r="1.5" fill="#ffffff" />
+            <circle cx="40.6" cy="18.4" r="1.5" fill="#ffffff" />
+          </g>
+          <ellipse cx="30" cy="24.5" rx="2.4" ry="1.7" fill="#2e3d4a" />
+          <path d="M30 26.5 Q28.5 29 27 28.5 M30 26.5 Q31.5 29 33 28.5"
+                stroke="#2e3d4a" stroke-width="0.8" fill="none" stroke-linecap="round" />
+        </g>
+      </svg>
+      <div class="title">
+        <h1>doomscroll closer</h1>
+        <p>drag seal · <button id="reset" class="text">reset position</button></p>
+      </div>
+    </header>
+
+    <main>
+      <section class="current" aria-label="this site">
+        <span id="currentIcon" class="icon"></span>
+        <div class="current-text">
+          <strong id="currentHost"></strong>
+          <span id="currentState"></span>
+        </div>
+        <button id="currentAction" class="primary"></button>
+      </section>
+
+      <section>
+        <div class="time">
+          <label for="timeValue">close after</label>
+          <input id="timeValue" type="number" />
+          <select id="timeUnit" aria-label="unit">
+            <option value="60">min</option>
+            <option value="1">sec</option>
+          </select>
+        </div>
+      </section>
+
+      <section>
+        <h2>sites to watch</h2>
+        <ul id="sites" class="sites"></ul>
+        <button id="addToggle" class="add-toggle" aria-expanded="false" aria-controls="addPanel">
+          <span>+ add a site</span><span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div id="addPanel" class="panel" hidden>
+          <div id="options" class="options"></div>
+          <form id="addForm" class="add">
+            <label for="newSite">custom site</label>
+            <input id="newSite" type="text" placeholder="e.g. 9gag.com" autocomplete="off" spellcheck="false" />
+            <button class="primary">add</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer id="status" role="status">changes save automatically</footer>
+    <script src="popup.js"></script>
+  </body>
+</html>
